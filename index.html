@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unique Bar Service | Goa | Mobile Bar & Cocktails</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Unique Bar Service is a premium Goan mobile bar brand serving cocktails, mocktails and full bar setups for weddings, corporate events and private parties across Goa.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050608;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --gold: #ffd86b;
+      --teal: #00bfa6;
+      --accent: #ff5e62;
+      --text-muted: #b4b4b4;
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #102033 0, #050608 50%, #000 100%);
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER / NAV */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(5,6,8,0.95), rgba(5,6,8,0.85));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.2rem;
+    }
+
+    .logo-text {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: #111;
+      box-shadow: 0 0 18px rgba(255, 216, 107, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(255, 216, 107, 0.55);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: transparent;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 4rem;
+    }
+
+    section {
+      padding: 5rem 0 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 34rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(255,216,107,0.08), rgba(0,0,0,0.9));
+      border-radius: 24px;
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.8);
+    }
+
+    .hero-image {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-image img {
+      width: 100%;
+      display: block;
+      transform: scale(1.03);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--teal);
+    }
+
+    /* GENERIC SECTIONS */
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      max-width: 34rem;
+    }
+
+    .highlight {
+      color: var(--gold);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bullet-list span.marker {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--teal);
+    }
+
+    /* GRID / CARDS */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 1.2rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .chip {
+      display: inline-block;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    /* DRINK CATEGORIES */
+
+    .drink-category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .drink-tab {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .drink-tab.active {
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      border-color: transparent;
+      color: #111;
+      font-weight: 600;
+    }
+
+    .drinks-grid img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 0.5rem;
+    }
+
+    .drink-card {
+      display: none;
+    }
+    .drink-card.active {
+      display: block;
+    }
+
+    /* GALLERY */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+      opacity: 0.9;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial strong { color: white; }
+
+    /* CONTACT / ENQUIRY */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-form label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(5,6,8,0.9);
+      color: white;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .contact-form textarea { min-height: 100px; resize: vertical; }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px rgba(0,191,166,0.3);
+    }
+
+    .contact-details {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .contact-details span.label {
+      color: white;
+      font-weight: 500;
+    }
+
+    .contact-details a {
+      color: var(--teal);
+    }
+
+    /* FLOATING WHATSAPP BUTTON */
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      cursor: pointer;
+      z-index: 30;
+    }
+
+    .wa-float img {
+      width: 28px;
+      height: 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--teal); }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .hero, .split, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 2.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      main {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo-text">
+      <div class="logo-mark">UB</div>
+      UNIQUE BAR SERVICE
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#drinks">Drinks</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Enquiry</a>
+    </div>
+    <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-outline" target="_blank">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div>
+      <div class="hero-tag">Goa · Mobile Bar · Goan Cocktails</div>
+      <h1 class="hero-title">
+        Unique Bar Service<br />
+        <span>Premium Goan Bar Experience at Your Event</span>
+      </h1>
+      <p class="hero-sub">
+        A Goa-born bar brand bringing curated cocktails, local feni specials and
+        full bar setups to weddings, sangeet nights, corporate events and private
+        villa parties across Goa. One team, one bar, everything taken care of.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Plan Your Bar</a>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20I%20want%20to%20book%20Unique%20Bar%20Service%20for%20an%20event%20in%20Goa." class="btn btn-outline" target="_blank">
+          WhatsApp Enquiry
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>・ Goa-based mobile bar</span>
+        <span>・ Feni & kokum specials</span>
+        <span>・ Weddings · Corporate · Private</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80" alt="Cocktail bar" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+          <div class="hero-pill">
+            <span class="pill-dot"></span>
+            Crafted in Goa · Mobile Bar
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.12em;">
+            Estd. 2025
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Signature cocktails, Goan flavours</span>
+          <span class="highlight">Serving North & South Goa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="split">
+      <div class="about-text">
+        <h2 class="section-title">Goan Heart, Bar Soul</h2>
+        <p>
+          Unique Bar Service is a <span class="highlight">Goa-based mobile bar brand</span> that
+          brings a complete bar experience to your venue – from bar counters and
+          glassware to ice, garnishes and professional bartenders.
+        </p>
+        <p>
+          We mix classic cocktails with Goan twists: feni-based signatures,
+          kokum coolers, tender-coconut mixes and refreshing long drinks that
+          suit the coastal weather and your event mood.
+        </p>
+        <ul class="bullet-list">
+          <li>
+            <span class="marker">✓</span>
+            Goan-inspired cocktail & mocktail menus
+          </li>
+          <li>
+            <span class="marker">✓</span>
+            Professional bartenders trained for weddings & events
+          </li>
+          <li>
+            <span class="marker">✓</span>
+            We coordinate directly with your planner or venue in Goa
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <span class="chip">At a glance</span>
+          <p style="margin-top:0.8rem;">
+            <strong class="highlight">Based in:</strong> Goa (North & South)<br/>
+            <strong class="highlight">We serve:</strong> Destination weddings, sangeet, mehendi, corporate offsites, villa & home parties, beach & pool events<br/>
+            <strong class="highlight">Includes:</strong> Bar setup, bar tools, ice & garnishes, customised menu, bar team
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES (CATEGORIES) -->
+  <section id="services">
+    <h2 class="section-title">Bar Services & Event Types</h2>
+    <p class="section-sub">
+      Every event in Goa is different – we keep the service premium and flexible.
+      Choose a category closest to your event and we’ll customise the menu and bar size.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="chip">Weddings & Sangeet</span>
+        <h3>Destination Wedding Bar</h3>
+        <p>
+          Stylish bar counters, his & hers signature cocktails, welcome drinks,
+          sangeet shots and reception bar – all designed to flow with your decor.
+        </p>
+        <p class="highlight">Ideal for 150–400 guests</p>
+      </div>
+      <div class="card">
+        <span class="chip">Mehendi / Day Functions</span>
+        <h3>Daytime Tropical Bar</h3>
+        <p>
+          Light, colourful cocktails and mocktails with seasonal fruits, low
+          alcohol options and photogenic glasses, perfect for mehendi & brunches.
+        </p>
+        <p class="highlight">Think kokum, tender coconut, passionfruit</p>
+      </div>
+      <div class="card">
+        <span class="chip">Corporate</span>
+        <h3>Corporate Sundowner Bar</h3>
+        <p>
+          Clean, professional setups with classic cocktails, beer & wine,
+          suitable for offsites, conferences and incentive trips in Goa.
+        </p>
+        <p class="highlight">GST invoice + corporate-friendly menus</p>
+      </div>
+      <div class="card">
+        <span class="chip">Villas & Private</span>
+        <h3>Villa & Home Party Bar</h3>
+        <p>
+          Compact bar designed for private villas, rooftops and homes. We bring
+          everything, set up quietly and keep the drinks flowing.
+        </p>
+        <p class="highlight">Perfect for 15–80 guests</p>
+      </div>
+      <div class="card">
+        <span class="chip">Beach & Pool</span>
+        <h3>Beach Shack & Pool Bar</h3>
+        <p>
+          Long, refreshing drinks, slushies and spritzers, designed around sun,
+          sand and poolside lounging.
+        </p>
+        <p class="highlight">Optional: frozen cocktail / slush station</p>
+      </div>
+      <div class="card">
+        <span class="chip">Goan Specials</span>
+        <h3>Feni & Goan Tasting Bar</h3>
+        <p>
+          A special bar celebrating Goan spirits – feni cocktails, local liqueurs,
+          kokum, jaggery and more for guests who want to taste Goa in a glass.
+        </p>
+        <p class="highlight">Made for destination guests & NRI families</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINK MENU WITH CATEGORIES -->
+  <section id="drinks">
+    <h2 class="section-title">Drinks Menu Preview</h2>
+    <p class="section-sub">
+      Every menu we design is customised, but here’s a preview of the kind of
+      drinks we serve – with a special focus on Goan flavours.
+    </p>
+
+    <div class="drink-category-tabs">
+      <button class="drink-tab active" data-category="goan">Goan Specials</button>
+      <button class="drink-tab" data-category="cocktails">Cocktails</button>
+      <button class="drink-tab" data-category="mocktails">Mocktails</button>
+      <button class="drink-tab" data-category="classics">Classic Spirits</button>
+    </div>
+
+    <div class="card-grid drinks-grid">
+      <!-- GOAN SPECIALS -->
+      <div class="card drink-card active" data-category="goan">
+        <img src="https://images.unsplash.com/photo-1586985289906-406988974504?auto=format&fit=crop&w=600&q=80" alt="Kokum Cooler">
+        <h3>Kokum Cooler</h3>
+        <p class="highlight">Signature Goan mocktail</p>
+        <p>Kokum, soda, a touch of jaggery and herbs – refreshing, light and local.</p>
+      </div>
+      <div class="card drink-card active" data-category="goan">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Feni Cocktail">
+        <h3>Feni Sunset</h3>
+        <p class="highlight">Goan cashew feni cocktail</p>
+        <p>Cashew feni, citrus, bitters and soda – a modern way to serve Goan spirit.</p>
+      </div>
+      <div class="card drink-card active" data-category="goan">
+        <img src="https://images.unsplash.com/photo-1604908176997-125188eb47e0?auto=format&fit=crop&w=600&q=80" alt="Tender Coconut mix">
+        <h3>Coco Coast</h3>
+        <p class="highlight">Tropical coconut mix</p>
+        <p>Tender coconut water, rum or vodka, pineapple – easy, breezy and beachy.</p>
+      </div>
+
+      <!-- COCKTAILS -->
+      <div class="card drink-card" data-category="cocktails">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Whiskey cocktail">
+        <h3>Smoked Coastal Old Fashioned</h3>
+        <p class="highlight">Bold · Smoky</p>
+        <p>Whiskey, bitters, sugar and a hint of coastal smoke.</p>
+      </div>
+      <div class="card drink-card" data-category="cocktails">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Spritz">
+        <h3>Goan Sunset Spritz</h3>
+        <p class="highlight">Fruity · Light</p>
+        <p>Sparkling drink with citrus and tropical notes.</p>
+      </div>
+      <div class="card drink-card" data-category="cocktails">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Margarita">
+        <h3>Sea-Salt Margarita</h3>
+        <p class="highlight">Tequila · Lime</p>
+        <p>Twist on the classic margarita with Goan sea-salt rim.</p>
+      </div>
+
+      <!-- MOCKTAILS -->
+      <div class="card drink-card" data-category="mocktails">
+        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" alt="Mocktail">
+        <h3>Tropical Sunrise</h3>
+        <p class="highlight">Alcohol-free</p>
+        <p>Mango, orange, grenadine – for kids and non-drinkers.</p>
+      </div>
+      <div class="card drink-card" data-category="mocktails">
+        <img src="https://images.unsplash.com/photo-1585314062604-1a357de03c87?auto=format&fit=crop&w=600&q=80" alt="Herbal cooler">
+        <h3>Herb Garden Cooler</h3>
+        <p class="highlight">Refreshing</p>
+        <p>Cucumber, mint, lime and soda – light and cooling.</p>
+      </div>
+
+      <!-- CLASSIC SPIRITS -->
+      <div class="card drink-card" data-category="classics">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Whiskey">
+        <h3>Classic Whiskey Bar</h3>
+        <p class="highlight">Neat, on the rocks, mixers</p>
+        <p>Curated selection of popular whiskey brands.</p>
+      </div>
+      <div class="card drink-card" data-category="classics">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Beer">
+        <h3>Beer & Cider Station</h3>
+        <p class="highlight">Easy & relaxed</p>
+        <p>Chilled beers and ciders, perfect for day events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">Goa Event Glimpses</h2>
+    <p class="section-sub">
+      A moodboard of the kind of atmosphere we help create. Once your client has
+      real photos, replace these stock images for a stronger portfolio.
+    </p>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="">
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <h2 class="section-title">What Hosts Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        “Our Goa wedding guests still talk about the cocktails.
+        <strong>Unique Bar Service</strong> handled the bar end-to-end and matched our décor perfectly.”
+        <br><br><strong>— Destination bride, Candolim</strong>
+      </div>
+      <div class="testimonial">
+        “Professional team, no drama. They coordinated directly with the resort
+        and planner, and the bar looked premium throughout.”
+        <br><br><strong>— Corporate offsite host, Panjim</strong>
+      </div>
+      <div class="testimonial">
+        “They set up a beautiful bar at our villa in Siolim, customised the menu
+        for our group and even did special birthday shots.”
+        <br><br><strong>— Private party host, Siolim</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / ENQUIRY FORM -->
+  <section id="contact">
+    <h2 class="section-title">Enquire & Book Your Bar</h2>
+    <p class="section-sub">
+      Share a few details about your event in Goa and we’ll get back with a
+      customised bar plan and quotation. You can also send the same details via WhatsApp instantly.
+    </p>
+    <div class="contact-grid">
+      <form class="contact-form" id="enquiryForm">
+        <div>
+          <label>Full Name
+            <input type="text" id="name" placeholder="Your full name" required>
+          </label>
+        </div>
+        <div>
+          <label>Email
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </label>
+        </div>
+        <div>
+          <label>Phone / WhatsApp
+            <input type="tel" id="phone" placeholder="+91..." required>
+          </label>
+        </div>
+        <div>
+          <label>Event Type
+            <select id="eventType">
+              <option value="Wedding / Sangeet">Wedding / Sangeet</option>
+              <option value="Mehendi / Day Function">Mehendi / Day Function</option>
+              <option value="Corporate Event">Corporate Event</option>
+              <option value="Villa / Home Party">Villa / Home Party</option>
+              <option value="Beach / Pool Party">Beach / Pool Party</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label>Event Date & Location
+            <input type="text" id="dateLocation" placeholder="e.g. 12 Feb, Candolim Villa">
+          </label>
+        </div>
+        <div>
+          <label>Guest Count (Approx.)
+            <input type="number" id="guests" placeholder="e.g. 80">
+          </label>
+        </div>
+        <div>
+          <label>Message / Requirements
+            <textarea id="message" placeholder="Tell us about your event, theme, budget range, bar type etc."></textarea>
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:0.6rem;">
+          <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+          <!-- This second button can later be connected to email backend -->
+          <button type="button" class="btn btn-outline" id="copySummaryBtn">Copy Enquiry Text</button>
+        </div>
+        <small style="color:var(--text-muted);margin-top:0.4rem;display:block;">
+          The “Send via WhatsApp” button will open WhatsApp with your enquiry pre-filled so you can message us directly.
+        </small>
+      </form>
+
+      <div class="contact-details">
+        <div>
+          <span class="label">WhatsApp:</span><br>
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank">+91 XXXXX XXXXX</a>
+        </div>
+        <div>
+          <span class="label">Call:</span><br>
+          <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+        </div>
+        <div>
+          <span class="label">Email:</span><br>
+          hello@uniquebarservice.com
+        </div>
+        <div>
+          <span class="label">Based in Goa:</span><br>
+          North & South Goa · Available for destination weddings & events
+        </div>
+        <div>
+          <span class="label">Instagram:</span><br>
+          @uniquebarservice (update with actual handle)
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Unique Bar Service · Goa · Website by Your Developer
+</footer>
+
+<!-- Floating WhatsApp shortcut -->
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX?text=Hi%20I%20want%20to%20enquire%20about%20bar%20services%20for%20an%20event%20in%20Goa." target="_blank" aria-label="Chat on WhatsApp">
+  <!-- Simple WhatsApp SVG icon -->
+  <svg viewBox="0 0 32 32" width="26" height="26" fill="white" aria-hidden="true">
+    <path d="M16.01 5.002c-5.52 0-9.99 4.47-9.99 9.99 0 1.76.46 3.46 1.34 4.98l-1.78 5.18 5.33-1.7c1.46.8 3.11 1.22 4.78 1.22h.01c5.52 0 9.99-4.47 9.99-9.99 0-2.67-1.04-5.18-2.93-7.07a9.93 9.93 0 0 0-7.04-2.52zm0 1.8c2.18 0 4.23.85 5.77 2.38a8.13 8.13 0 0 1 2.38 5.78c0 4.5-3.66 8.16-8.16 8.16-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.16 1.01 1.03-3.01-.2-.31a8.11 8.11 0 0 1-1.25-4.42c0-4.5 3.66-8.16 8.16-8.16zm-3.3 3.7c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.98 2.65 1.12 2.83c.14.18 1.93 3.09 4.75 4.21 2.35.93 2.83.75 3.34.7.51-.05 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32-.07-.11-.25-.18-.52-.32a27.7 27.7 0 0 0-1.62-.83c-.23-.1-.4-.16-.57.02-.17.18-.65.76-.8.92-.14.16-.3.18-.55.06-.25-.12-1.05-.39-2-1.2-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.39.1-.52.1-.1.23-.27.34-.4.11-.14.14-.23.21-.39.07-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.87-.2-.48-.41-.41-.57-.42z"></path>
+  </svg>
+</a>
+
+<script>
+  // Set current year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Drink category tabs
+  const drinkTabs = document.querySelectorAll(".drink-tab");
+  const drinkCards = document.querySelectorAll(".drink-card");
+
+  drinkTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const category = tab.getAttribute("data-category");
+
+      drinkTabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      drinkCards.forEach(card => {
+        if (card.getAttribute("data-category") === category) {
+          card.classList.add("active");
+        } else if (category === "goan" && card.getAttribute("data-category") === "goan") {
+          card.classList.add("active");
+        } else {
+          card.classList.remove("active");
+        }
+      });
+    });
+  });
+
+  // WhatsApp enquiry via form
+  const form = document.getElementById("enquiryForm");
+  const copyBtn = document.getElementById("copySummaryBtn");
+
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // <--- change to client number
+
+  function buildEnquiryText() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const eventType = document.getElementById("eventType").value;
+    const dateLocation = document.getElementById("dateLocation").value.trim();
+    const guests = document.getElementById("guests").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    let text = "Hi Unique Bar Service,%0A%0AI would like to enquire about a bar setup in Goa.%0A%0A";
+    text += "Name: " + name + "%0A";
+    text += "Email: " + email + "%0A";
+    text += "Phone / WhatsApp: " + phone + "%0A";
+    text += "Event Type: " + eventType + "%0A";
+    if (dateLocation) text += "Event Date & Location: " + dateLocation + "%0A";
+    if (guests) text += "Approx. Guest Count: " + guests + "%0A";
+    if (message) text += "%0AAdditional Details:%0A" + message + "%0A";
+    text += "%0AThank you.";
+
+    return text;
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const text = buildEnquiryText();
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
+    window.open(url, "_blank");
+  });
+
+  copyBtn.addEventListener("click", function() {
+    const rawText = decodeURIComponent(buildEnquiryText().replace(/%0A/g, "\n"));
+    navigator.clipboard.writeText(rawText).then(() => {
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy Enquiry Text"), 1500);
+    }).catch(() => {
+      alert("Copied text:\n\n" + rawText);
+    });
+  });
+</script>
+
+</body>
+</html>
